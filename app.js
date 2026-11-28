@@ -243,3 +243,45 @@ voiceToggle.addEventListener("change", () => {
     }
 
 });
+
+
+// =================================
+// KYLIE BACKEND CONNECTION
+// =================================
+
+const KYLIE_API_URL = "https://kylie-backend.onrender.com";
+
+async function checkBackendConnection() {
+
+    try {
+
+        const response = await fetch(
+            `${KYLIE_API_URL}/api/health`
+        );
+
+        if (!response.ok) {
+            throw new Error("Server connection failed");
+        }
+
+        const data = await response.json();
+
+        console.log("Kylie Backend:", data);
+
+        assistantStatus.textContent =
+            "Connected to Kylie's server.";
+
+        console.log("Kylie is online!");
+
+    } catch (error) {
+
+        console.error("Backend Error:", error);
+
+        assistantStatus.textContent =
+            "Unable to connect to Kylie server.";
+
+    }
+
+}
+
+// Check connection when the app loads
+window.addEventListener("load", checkBackendConnection);
