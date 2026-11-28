@@ -1,0 +1,435 @@
+
+/* ==============================
+   KYLIE AI — MAIN STYLES
+================================ */
+
+:root {
+    --bg: #080e1b;
+    --bg-secondary: #0d1729;
+    --surface: rgba(19, 32, 53, 0.75);
+    --surface-light: #17243a;
+    --primary: #36c5f0;
+    --secondary: #637dff;
+    --text: #f1f5ff;
+    --muted: #8998b3;
+    --border: rgba(120, 160, 210, 0.13);
+    --glow: rgba(54, 197, 240, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 50% 25%,
+            rgba(36, 91, 145, 0.18),
+            transparent 38%
+        ),
+        var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+/* MAIN APP */
+
+#app {
+    width: 100%;
+    max-width: 600px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 22px 18px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+    box-shadow: 0 0 22px var(--glow);
+}
+
+.brand h1 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.settings-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 20px;
+}
+
+/* ASSISTANT AREA */
+
+.assistant-area {
+    text-align: center;
+    padding: 55px 0 35px;
+}
+
+.assistant-orb {
+    width: 155px;
+    height: 155px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(
+        145deg,
+        rgba(54, 197, 240, 0.18),
+        rgba(99, 125, 255, 0.08)
+    );
+    border: 1px solid rgba(54, 197, 240, 0.3);
+    box-shadow:
+        0 0 35px rgba(54, 197, 240, 0.15),
+        inset 0 0 30px rgba(54, 197, 240, 0.08);
+    animation: orbPulse 4s ease-in-out infinite;
+}
+
+.orb-inner {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #75e5ff,
+        #2679c8 45%,
+        #182c70 100%
+    );
+    box-shadow:
+        0 0 35px rgba(54, 197, 240, 0.5),
+        inset -8px -10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.orb-inner span {
+    color: white;
+    font-size: 45px;
+    font-weight: 300;
+    text-shadow: 0 0 15px white;
+}
+
+.assistant-area h2 {
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.assistant-status {
+    color: var(--primary);
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+/* ORB ANIMATION */
+
+@keyframes orbPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow:
+            0 0 35px rgba(54, 197, 240, 0.15),
+            inset 0 0 30px rgba(54, 197, 240, 0.08);
+    }
+
+    50% {
+        transform: scale(1.045);
+        box-shadow:
+            0 0 55px rgba(54, 197, 240, 0.28),
+            inset 0 0 35px rgba(54, 197, 240, 0.12);
+    }
+}
+
+/* CONVERSATION */
+
+.conversation {
+    flex: 1;
+    min-height: 150px;
+    padding: 18px 0;
+}
+
+.welcome-message {
+    max-width: 90%;
+    padding: 16px;
+    border-radius: 5px 17px 17px 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: #d4deef;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* MESSAGE INPUT */
+
+.input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    outline: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.input-area input::placeholder {
+    color: var(--muted);
+}
+
+.mic-button,
+.send-button {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.mic-button {
+    color: var(--primary);
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+}
+
+.send-button {
+    color: white;
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+    box-shadow: 0 0 15px var(--glow);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 22px 0 5px;
+}
+
+footer p {
+    color: #566783;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* LARGER SCREENS */
+
+@media (min-width: 600px) {
+    #app {
+        padding: 28px 25px;
+    }
+
+    .assistant-area {
+        padding-top: 70px;
+        padding-bottom: 45px;
+    }
+
+    .assistant-orb {
+        width: 175px;
+        height: 175px;
+    }
+
+    .orb-inner {
+        width: 125px;
+        height: 125px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* CHAT MESSAGES */
+
+.message {
+    width: fit-content;
+    max-width: 90%;
+    padding: 13px 16px;
+    margin-bottom: 14px;
+    border-radius: 15px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.message.user {
+    margin-left: auto;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #2679c8,
+        #5365d8
+    );
+    border-bottom-right-radius: 4px;
+}
+
+.message.assistant {
+    margin-right: auto;
+    color: #d4deef;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+}
+
+
+/* ==============================
+   KYLIE SETTINGS PANEL
+================================ */
+
+.settings-panel {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 36px);
+    max-width: 450px;
+    padding: 22px;
+    background: #101c30;
+    border: 1px solid rgba(54, 197, 240, 0.25);
+    border-radius: 20px;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+}
+
+.settings-panel.active {
+    display: block;
+}
+
+.settings-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.settings-heading h2 {
+    font-size: 20px;
+}
+
+.settings-heading button {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: var(--surface-light);
+    color: white;
+    font-size: 17px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.setting-item p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+    max-width: 220px;
+}
+
+.setting-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
+}
+
+.setting-item select {
+    background: var(--surface-light);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px;
+    outline: none;
+}
+
+.memory-status {
+    color: var(--primary);
+    font-size: 11px;
+    white-space: nowrap;
+}

@@ -1,0 +1,13 @@
+Kylie/
+│
+├── index.html
+├── style.css
+├── app.js
+│
+├── manifest.json
+│
+├── assets/
+│   ├── icons/
+│   └── images/
+│
+└── README.md
